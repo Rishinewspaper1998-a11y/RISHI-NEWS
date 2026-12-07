@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b50">
+<title>RISHI NEWS | రిషి న్యూస్</title>
+<style>
+:root{--navy:#102b50;--blue:#174b83;--red:#c62828;--ink:#17202b;--muted:#687586;--line:#e4e9ef;--bg:#f4f6f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px}
+.wrap{max-width:1050px;margin:auto}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand h1{margin:0;font-size:clamp(25px,6vw,38px);letter-spacing:.4px}.brand small{display:block;color:#d5e5f7;font-size:13px;margin-top:3px}
+.edition{font-size:12px;background:#ffffff1c;padding:7px 10px;border-radius:20px;white-space:nowrap}
+nav{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow:auto;padding:10px 14px;position:sticky;top:0;z-index:5}
+nav button{border:0;background:#edf2f8;color:var(--navy);padding:9px 14px;border-radius:22px;font:inherit;white-space:nowrap;cursor:pointer}
+nav button.active{background:var(--navy);color:#fff}
+.ticker{background:var(--red);color:#fff;padding:9px 14px;font-size:14px}.ticker b{margin-right:8px}
+main{max-width:1050px;margin:18px auto;padding:0 14px}
+.tools{display:flex;gap:10px;margin-bottom:16px}.tools input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.section-title{display:flex;align-items:center;gap:9px;margin:16px 0 12px;font-size:20px}.section-title:before{content:"";width:5px;height:24px;background:var(--red);border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 2px 8px #13243a08}
+.card img{width:100%;height:175px;object-fit:cover;background:#e8edf3}.cardbody{padding:13px}.tag{display:inline-block;color:var(--red);font-size:12px;font-weight:700;margin-bottom:7px}.card h3{margin:0 0 8px;font-size:18px;line-height:1.5}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}.meta{font-size:12px;color:#8792a0;margin-top:10px}.read{margin-top:12px;border:0;background:var(--navy);color:#fff;border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer}
+.empty{background:#fff;padding:28px;border:1px dashed #cbd4df;border-radius:12px;text-align:center;color:var(--muted);line-height:1.8}
+footer{margin-top:35px;background:var(--navy);color:#dbe7f5;text-align:center;padding:22px 14px;font-size:13px;line-height:1.8}
+.article{background:#fff;padding:20px;border:1px solid var(--line);border-radius:13px}.article h2{line-height:1.5}.article img{width:100%;max-height:430px;object-fit:cover;border-radius:10px}.article p{line-height:2;font-size:17px;white-space:pre-line}
+.back{border:0;background:#edf2f8;color:var(--navy);padding:9px 13px;border-radius:8px;font:inherit;cursor:pointer}
+@media(min-width:700px){header{padding:24px 22px}main{padding:0 20px}.card img{height:190px}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand"><div><h1>📰 RISHI NEWS</h1><small>రిషి న్యూస్ | తెలుగు ప్రజా వార్తలు</small></div><span class="edition">రంగారెడ్డి జిల్లా ప్రత్యేక సంచిక</span></div></header>
+<nav id="nav"><button class="active" data-cat="అన్ని వార్తలు">అన్ని వార్తలు</button><button data-cat="రంగారెడ్డి">రంగారెడ్డి</button><button data-cat="తెలంగాణ">తెలంగాణ</button><button data-cat="జాతీయ">జాతీయ</button><button data-cat="స్థానికం">స్థానికం</button></nav>
+<div class="ticker"><div class="wrap"><b>తాజా వార్తలు</b><span id="tickerText">RISHI NEWS కు స్వాగతం</span></div></div>
+<main><div id="home">
+<div class="tools"><input id="search" type="search" placeholder="వార్తల కోసం వెతకండి…"></div>
+<h2 class="section-title">తాజా వార్తలు</h2><div id="newsGrid" class="grid"></div>
+</div><div id="story" hidden></div></main>
+<footer><b>RISHI NEWS</b><br>రంగారెడ్డి జిల్లా ప్రత్యేక సంచిక<br>సంపాదకీయం: RISHI NEWS | వార్తలు నిజానిజాలు పరిశీలించి ప్రచురించండి</footer>
+<script>
+let allNews=[], selected="అన్ని వార్తలు";
+const grid=document.getElementById("newsGrid"), search=document.getElementById("search");
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const list=allNews.filter(n=>(selected==="అన్ని వార్తలు"||n.category===selected)&&(!q||[n.title,n.summary,n.body,n.category].join(" ").toLowerCase().includes(q)));
+ if(!list.length){grid.innerHTML='<div class="empty">ఇంకా వార్తలు జోడించలేదు.<br>వార్తలు ప్రచురించడానికి GitHubలో <b>news.json</b> ఫైల్‌ను మార్చండి.</div>';document.getElementById("tickerText").textContent="కొత్త వార్తల కోసం వేచి ఉండండి";return;}
+ grid.innerHTML=list.map((n,i)=>`<article class="card">${n.image?`<img src="${esc(n.image)}" alt="">`:''}<div class="cardbody"><span class="tag">${esc(n.category||"వార్తలు")}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary||"")}</p><div class="meta">${esc(n.date||"")}</div><button class="read" data-index="${allNews.indexOf(n)}">పూర్తి వార్త చదవండి</button></div></article>`).join("");
+ document.getElementById("tickerText").textContent=list[0].title;
+ document.querySelectorAll(".read").forEach(b=>b.onclick=()=>openStory(Number(b.dataset.index)));
+}
+function openStory(i){const n=allNews[i];document.getElementById("home").hidden=true;const s=document.getElementById("story");s.hidden=false;s.innerHTML=`<button class="back" id="back">← వెనక్కి</button><article class="article"><span class="tag">${esc(n.category||"వార్తలు")}</span><h2>${esc(n.title)}</h2><div class="meta">${esc(n.date||"")}</div>${n.image?`<img src="${esc(n.image)}" alt="">`:''}<p>${esc(n.body||n.summary||"")}</p></article>`;document.getElementById("back").onclick=()=>{s.hidden=true;document.getElementById("home").hidden=false;};window.scrollTo(0,0);}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");selected=b.dataset.cat;render();});
+search.addEventListener("input",render);
+fetch("./news.json").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{allNews=Array.isArray(data)?data:(data.news||[]);render();}).catch(()=>{grid.innerHTML='<div class="empty">వార్తల జాబితా లోడ్ కాలేదు. GitHubలో news.json ఫైల్‌ను జోడించండి.</div>';});
+</script>
+</body></html>
