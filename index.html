@@ -1,38 +1,102 @@
-
-<!-- RISHI NEWS PROFESSIONAL NEWSPAPER HEADER -->
-<header style="background:#8e001b;color:white;text-align:center;padding:20px 10px">
-  <div style="font-size:13px;letter-spacing:3px">తెలుగు దినపత్రిక</div>
-  <h1 style="font-size:36px;margin:8px 0;font-weight:900">📰 RISHI NEWS</h1>
-  <p style="margin:5px">ప్రజల గొంతుక • నిజానికి నిలువెత్తు సాక్ష్యం</p>
-  <div style="border-top:2px solid white;margin-top:12px;padding-top:10px;font-size:13px">
-    తెలంగాణ | ఆంధ్రప్రదేశ్ | జాతీయ | అంతర్జాతీయ వార్తలు
-  </div>
-</header>
-
-<div style="background:#171717;color:white;padding:12px;text-align:center">
-  🔴 BREAKING NEWS — RISHI NEWS
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RISHI NEWS | తెలంగాణ వార్తలు</title>
+<meta name="description" content="RISHI NEWS - తెలంగాణ తాజా వార్తలు">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--red:#a51220;--dark:#171923;--paper:#fff;--bg:#f3f4f6;--muted:#687080}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#20232a;font-family:system-ui,"Noto Sans Telugu",Arial,sans-serif}
+header{background:linear-gradient(120deg,#750b16,#bd202b);color:#fff;padding:18px 14px;text-align:center}
+.brand{font-size:clamp(27px,6vw,42px);font-weight:900;letter-spacing:1px}.tag{margin:4px 0 0;font-size:14px}
+.portraits{display:flex;justify-content:center;gap:14px;background:#fff;padding:12px}.portraits figure{margin:0;text-align:center;font-size:12px;font-weight:700}.portraits img{width:90px;height:90px;object-fit:cover;border-radius:50%;border:3px solid #e6c56c}
+nav{background:var(--dark);display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px}nav a{color:white;text-decoration:none;padding:7px 12px;border-radius:18px;font-size:14px}
+.wrap{max-width:1000px;margin:16px auto;padding:0 12px}.panel{background:#fff;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #17203312}
+h2{margin:0 0 12px;color:var(--red);font-size:21px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input,textarea,select,button{font:inherit;width:100%;padding:11px;border:1px solid #d5d8df;border-radius:8px;margin:5px 0}
+textarea{min-height:105px;resize:vertical}button{background:var(--red);color:white;border:0;font-weight:700;cursor:pointer}button.secondary{background:#343945}button.danger{background:#9b1c27}button:disabled{opacity:.5}
+.news{border-bottom:1px solid #e8e8e8;padding:15px 0}.news:first-child{padding-top:0}.news h3{margin:4px 0 8px;font-size:21px}.news img{width:100%;max-height:420px;object-fit:cover;border-radius:9px;margin:8px 0}.meta{font-size:12px;color:var(--muted)}.summary{font-weight:650}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{width:auto;padding:8px 12px;font-size:13px}
+.hidden{display:none!important}.status{font-size:13px;color:var(--muted);white-space:pre-wrap}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+footer{background:var(--dark);color:#fff;text-align:center;padding:18px;margin-top:28px;font-size:13px}
+@media(max-width:600px){.filters,.admin-grid{grid-template-columns:1fr}.portraits img{width:78px;height:78px}}
+</style>
+</head>
+<body>
+<header><div class="brand">RISHI NEWS</div><p class="tag">నిజాన్ని నిర్భయంగా ప్రజల ముందుకు</p></header>
+<div class="portraits">
+<figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bhimrao_Ramji_Ambedkar.jpg" alt="డా. బి.ఆర్. అంబేద్కర్"><figcaption>డా. బి.ఆర్. అంబేద్కర్</figcaption></figure>
+<figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jyotirao_Phule.jpg" alt="మహాత్మా జ్యోతిరావు ఫూలే"><figcaption>మహాత్మా జ్యోతిరావు ఫూలే</figcaption></figure>
 </div>
-
-<nav style="display:flex;gap:16px;overflow:auto;white-space:nowrap;background:#f4f4f4;padding:14px;font-weight:bold">
-  <a href="#home">హోమ్</a>
-  <a href="#latest">తాజా వార్తలు</a>
-  <a href="#district">జిల్లాలు</a>
-  <a href="#admin">అడ్మిన్</a>
-  <a href="#leaders">మహనీయులు</a>
-</nav>
-
-<section id="leaders" style="padding:20px;background:#fff;text-align:center">
-  <h2 style="color:#a00020">మహనీయుల స్ఫూర్తి</h2>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-    <div>
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dr_Ambedkar.jpg"
-      alt="అంబేద్కర్" style="width:100%;height:220px;object-fit:contain">
-      <h3>డాక్టర్ బి.ఆర్. అంబేద్కర్</h3>
-    </div>
-    <div>
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mahatma_Jotirao_Phule.jpg"
-      alt="జ్యోతిరావు ఫూలే" style="width:100%;height:220px;object-fit:contain">
-      <h3>మహాత్మా జ్యోతిరావు ఫూలే</h3>
-    </div>
-  </div>
-</section>
+<nav><a href="#home">హోమ్</a><a href="#latest">తాజా వార్తలు</a><a href="#admin">అడ్మిన్</a></nav>
+<main class="wrap">
+<section class="panel" id="home"><h2>తెలంగాణ తాజా వార్తలు</h2><p>రంగారెడ్డి నుంచి నాగర్ కర్నూల్ వరకు… మీ ప్రాంత వార్తలు ఇక్కడ.</p></section>
+<section class="panel" id="latest"><h2>వార్తలు</h2>
+<div class="filters"><input id="search" placeholder="వార్త కోసం వెతకండి…"><select id="districtFilter"><option value="">అన్ని జిల్లాలు</option><option>రంగారెడ్డి</option><option>నాగర్ కర్నూల్</option><option>హైదరాబాద్</option><option>మహబూబ్‌నగర్</option><option>ఇతర జిల్లాలు</option></select><select id="categoryFilter"><option value="">అన్ని విభాగాలు</option><option>రాజకీయాలు</option><option>స్థానిక వార్తలు</option><option>ప్రభుత్వ వార్తలు</option><option>విద్య</option><option>వ్యవసాయం</option><option>క్రీడలు</option><option>సినిమా</option><option>ఇతరాలు</option></select></div>
+<div id="newsList" class="status">వార్తలు లోడ్ అవుతున్నాయి…</div></section>
+<section class="panel" id="admin"><h2>అడ్మిన్ ప్యానెల్</h2>
+<div id="loginBox"><p>వార్తలు ప్రచురించడానికి అడ్మిన్ Gmailతో లాగిన్ అవ్వండి.</p><input id="email" type="email" placeholder="అడ్మిన్ Gmail"><input id="password" type="password" placeholder="పాస్‌వర్డ్"><button id="loginBtn">అడ్మిన్ లాగిన్</button><div id="loginMsg" class="status"></div></div>
+<div id="editor" class="hidden">
+<p id="who" class="status"></p><h3 id="formHeading">కొత్త వార్త రాయండి</h3>
+<input id="title" placeholder="వార్త శీర్షిక *">
+<textarea id="summary" placeholder="చిన్న వివరణ"></textarea><textarea id="body" placeholder="పూర్తి వార్త వివరాలు"></textarea>
+<div class="admin-grid"><select id="district"><option>రంగారెడ్డి</option><option>నాగర్ కర్నూల్</option><option>హైదరాబాద్</option><option>మహబూబ్‌నగర్</option><option>ఇతర జిల్లాలు</option></select><select id="category"><option>స్థానిక వార్తలు</option><option>రాజకీయాలు</option><option>ప్రభుత్వ వార్తలు</option><option>విద్య</option><option>వ్యవసాయం</option><option>క్రీడలు</option><option>సినిమా</option><option>ఇతరాలు</option></select></div>
+<label for="photo">వార్త ఫోటో (JPG/PNG)</label><input id="photo" type="file" accept="image/*"><div id="photoHint" class="status">ఫోటో ఐచ్చికం. కొత్త ఫోటో ఎంచుకోకపోతే పాత ఫోటో అలాగే ఉంటుంది.</div>
+<button id="publishBtn">వార్త పబ్లిష్ చేయండి</button><button id="cancelEdit" class="secondary hidden">ఎడిట్ రద్దు</button><button id="logoutBtn" class="secondary">లాగ్ అవుట్</button><div id="adminMsg" class="status"></div>
+</div></section>
+</main><footer>© <span id="year"></span> RISHI NEWS · తెలంగాణ</footer>
+<script>
+const SUPABASE_URL="https://kbheoooucecxmsacom.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_vTmUSiibO7_s8yoPTJaLHw_irCeTDan";
+const ADMIN_EMAIL="avuruchintalajagan1998@gmail.com";
+const BUCKET="news-images";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let user=null,editingId=null,oldImage=null,newsCache=[];
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function isAdmin(){return !!user&&user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();}
+function updatePanel(){$("loginBox").classList.toggle("hidden",isAdmin());$("editor").classList.toggle("hidden",!isAdmin());if(isAdmin())$("who").textContent="లాగిన్: "+user.email;}
+async function loadNews(){
+ const box=$("newsList");box.textContent="వార్తలు లోడ్ అవుతున్నాయి…";
+ const {data,error}=await db.from("news").select("*").order("created_at",{ascending:false});
+ if(error){box.textContent="వార్తలు లోడ్ కాలేదు: "+error.message+" | Supabase SQL సెటప్‌ను తనిఖీ చేయండి.";return;}
+ newsCache=data||[];renderNews();
+}
+function renderNews(){
+ const q=$("search").value.trim().toLowerCase(),d=$("districtFilter").value,c=$("categoryFilter").value;
+ const rows=newsCache.filter(n=>(!d||n.district===d)&&(!c||n.category===c)&&[n.title,n.summary,n.body,n.district,n.category].join(" ").toLowerCase().includes(q));
+ if(!rows.length){$("newsList").textContent="ప్రస్తుతం వార్తలు లేవు.";return;}
+ $("newsList").innerHTML=rows.map(n=>`<article class="news"><h3>${safe(n.title)}</h3><div class="meta">${safe(n.district)} · ${safe(n.category)} · ${n.created_at?new Date(n.created_at).toLocaleString("te-IN"):""}</div>${n.image?`<img src="${safe(n.image)}" alt="వార్త ఫోటో" loading="lazy">`:""}${n.summary?`<p class="summary">${safe(n.summary)}</p>`:""}${n.body?`<p>${safe(n.body).replace(/\n/g,"<br>")}</p>`:""}<div class="actions"><button onclick="shareStory(${Number(n.id)})">WhatsApp షేర్</button>${isAdmin()?`<button class="secondary" onclick="startEdit(${Number(n.id)})">ఎడిట్</button><button class="danger" onclick="deleteStory(${Number(n.id)})">డిలీట్</button>`:""}</div></article>`).join("");
+}
+window.shareStory=id=>{const n=newsCache.find(x=>Number(x.id)===id);if(!n)return;const msg=n.title+" — "+location.href;window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");};
+window.startEdit=id=>{if(!isAdmin())return;const n=newsCache.find(x=>Number(x.id)===id);if(!n)return;editingId=id;oldImage=n.image||null;$("title").value=n.title||"";$("summary").value=n.summary||"";$("body").value=n.body||"";$("district").value=n.district||"రంగారెడ్డి";$("category").value=n.category||"స్థానిక వార్తలు";$("photo").value="";$("formHeading").textContent="వార్త ఎడిట్ చేయండి";$("publishBtn").textContent="మార్పులు సేవ్ చేయండి";$("cancelEdit").classList.remove("hidden");$("adminMsg").textContent="";location.hash="#admin";};
+$("cancelEdit").onclick=resetForm;
+function resetForm(){editingId=null;oldImage=null;["title","summary","body","photo"].forEach(id=>$(id).value="");$("formHeading").textContent="కొత్త వార్త రాయండి";$("publishBtn").textContent="వార్త పబ్లిష్ చేయండి";$("cancelEdit").classList.add("hidden");}
+window.deleteStory=async id=>{if(!isAdmin()||!confirm("ఈ వార్తను శాశ్వతంగా డిలీట్ చేయాలా?"))return;const {error}=await db.from("news").delete().eq("id",id);if(error){alert("డిలీట్ కాలేదు: "+error.message);return;}await loadNews();};
+async function login(){ $("loginMsg").textContent="లాగిన్ అవుతోంది…";const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){$("loginMsg").textContent="లాగిన్ కాలేదు: "+error.message;return;}user=data.user;if(!isAdmin()){await db.auth.signOut();user=null;$("loginMsg").textContent="ఈ Gmailకు అడ్మిన్ అనుమతి లేదు.";return;}updatePanel();renderNews();$("loginMsg").textContent="అడ్మిన్ లాగిన్ విజయవంతం.";}
+$("loginBtn").onclick=login;
+$("logoutBtn").onclick=async()=>{await db.auth.signOut();user=null;updatePanel();renderNews();$("adminMsg").textContent="లాగ్ అవుట్ అయ్యారు.";};
+$("publishBtn").onclick=async()=>{
+ if(!isAdmin()){ $("adminMsg").textContent="ముందుగా అడ్మిన్ లాగిన్ అవ్వండి.";return;}
+ const title=$("title").value.trim();if(!title){$("adminMsg").textContent="వార్త శీర్షిక తప్పనిసరి.";return;}
+ $("publishBtn").disabled=true;$("adminMsg").textContent="సేవ్ అవుతోంది…";
+ let image=oldImage;const file=$("photo").files[0];
+ if(file){if(!file.type.startsWith("image/")){$("adminMsg").textContent="చిత్ర ఫైల్ మాత్రమే ఎంచుకోండి."; $("publishBtn").disabled=false;return;}
+  const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").toLowerCase();const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+  const {error:upErr}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});
+  if(upErr){$("adminMsg").textContent="ఫోటో అప్లోడ్ కాలేదు: "+upErr.message+" (news-images bucket ఉందో చూడండి)";$("publishBtn").disabled=false;return;}
+  image=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+ }
+ const record={title,summary:$("summary").value.trim(),body:$("body").value.trim(),district:$("district").value,category:$("category").value,image};
+ const result=editingId?await db.from("news").update(record).eq("id",editingId):await db.from("news").insert(record);
+ $("publishBtn").disabled=false;
+ if(result.error){$("adminMsg").textContent="సేవ్ కాలేదు: "+result.error.message;return;}
+ $("adminMsg").textContent=editingId?"వార్త మార్పులు సేవ్ అయ్యాయి.":"వార్త పబ్లిష్ అయింది.";
+ resetForm();await loadNews();
+};
+["search","districtFilter","categoryFilter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderNews));
+db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;updatePanel();renderNews();});
+(async()=>{const {data}=await db.auth.getSession();user=data.session?.user||null;updatePanel();await loadNews();})();
+</script>
+</body></html>
