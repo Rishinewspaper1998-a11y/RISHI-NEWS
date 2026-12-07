@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8b1010">
+<title>రిషి న్యూస్ | RISHI NEWS</title>
+<style>
+:root{--red:#8b1010;--dark:#191919;--gold:#f2c14e;--paper:#fffdf8;--muted:#666}
+*{box-sizing:border-box}body{margin:0;background:#f2f2f2;color:#222;font-family:"Noto Sans Telugu","Nirmala UI",Arial,sans-serif}
+header{background:var(--red);color:#fff;padding:18px 14px;text-align:center}
+.brand{font-size:clamp(28px,7vw,44px);font-weight:900;letter-spacing:.5px}.tag{font-size:14px;margin-top:4px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:#222;padding:10px}
+nav button,.btn{border:0;border-radius:6px;padding:10px 14px;background:var(--red);color:white;font-weight:700;cursor:pointer}
+nav button{background:#444}nav button.active{background:var(--gold);color:#222}
+.ticker{background:#ffedb5;padding:9px 12px;font-weight:700;overflow:hidden}
+.wrap{max-width:1000px;margin:16px auto;padding:0 12px}
+.panel{background:white;border-radius:10px;padding:14px;margin-bottom:14px;box-shadow:0 2px 8px #0000000d}
+h2{font-size:21px;margin:0 0 12px;color:var(--red)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{border:1px solid #ddd;background:#fff;color:#222}
+.filters button.active{background:var(--red);color:white;border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.article{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #00000012}
+.article img{width:100%;max-height:240px;object-fit:cover;display:block;background:#eee}
+.article .content{padding:13px}.meta{font-size:12px;color:var(--muted);margin-bottom:7px}
+.article h3{margin:0 0 8px;font-size:19px;line-height:1.5}.article p{margin:0;line-height:1.7;white-space:pre-wrap}
+.empty{text-align:center;color:#666;padding:28px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:6px;margin:5px 0 12px;font:inherit}
+textarea{min-height:100px;resize:vertical}label{font-weight:700;font-size:14px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.secondary{background:#555}.danger{background:#a40000}
+.hidden{display:none!important}.status{font-size:14px;margin-top:8px;color:#8b1010;white-space:pre-wrap}
+footer{text-align:center;color:#666;padding:25px 10px;font-size:13px}
+@media(max-width:600px){.formgrid{grid-template-columns:1fr}.wrap{margin:10px auto}}
+</style>
+</head>
+<body>
+<header><div class="brand">రిషి న్యూస్</div><div class="tag">RISHI NEWS | నిజమైన వార్తలు – ప్రజల గొంతుక</div></header>
+<nav>
+<button class="active" data-filter="all">అన్ని వార్తలు</button>
+<button data-filter="నాగర్‌కర్నూల్">నాగర్‌కర్నూల్</button>
+<button data-filter="రంగారెడ్డి">రంగారెడ్డి</button>
+<button id="adminToggle">అడ్మిన్ లాగిన్</button>
+</nav>
+<div class="ticker">తాజా వార్తలు • నాగర్‌కర్నూల్ • రంగారెడ్డి • ప్రజా సమస్యలు • విద్య • ఉద్యోగాలు • వ్యవసాయం</div>
+<main class="wrap">
+<section class="panel">
+<h2>తాజా వార్తలు</h2>
+<div class="filters">
+<button class="active" data-filter="all">అన్ని</button>
+<button data-filter="నాగర్‌కర్నూల్">నాగర్‌కర్నూల్ జిల్లా</button>
+<button data-filter="రంగారెడ్డి">రంగారెడ్డి జిల్లా</button>
+</div>
+</section>
+<section id="newsList" class="grid"><div class="panel empty">వార్తలు లోడ్ అవుతున్నాయి...</div></section>
+
+<section id="loginPanel" class="panel hidden">
+<h2>అడ్మిన్ లాగిన్</h2>
+<label>Gmail ID</label><input id="email" type="email" placeholder="మీ Supabase Auth Gmail">
+<label>Supabase Auth Password</label><input id="password" type="password" placeholder="మీ Supabase Auth పాస్‌వర్డ్">
+<div class="actions"><button class="btn" id="loginBtn">లాగిన్</button><button class="btn secondary" id="closeLogin">మూసివేయి</button></div>
+<div id="loginStatus" class="status"></div>
+</section>
+
+<section id="adminPanel" class="panel hidden">
+<h2>వార్త ప్రచురణ – అడ్మిన్ ప్యానెల్</h2>
+<div class="formgrid">
+<div><label>జిల్లా</label><select id="district"><option>నాగర్‌కర్నూల్</option><option>రంగారెడ్డి</option></select></div>
+<div><label>వార్త విభాగం</label><select id="section"><option>జిల్లా వార్తలు</option><option>బ్రేకింగ్ న్యూస్</option><option>రాజకీయాలు</option><option>విద్య / ఉద్యోగాలు</option><option>వ్యవసాయం</option><option>క్రైమ్</option><option>క్రీడలు</option><option>సినిమా</option><option>వీడియో</option></select></div>
+</div>
+<label>వార్త శీర్షిక</label><input id="title" placeholder="వార్త హెడ్డింగ్">
+<label>చిన్న వివరణ</label><textarea id="summary" placeholder="వార్త గురించి చిన్న వివరణ"></textarea>
+<label>పూర్తి వార్త</label><textarea id="body" placeholder="పూర్తి వార్త వివరాలు"></textarea>
+<label>ఫోటో</label><input id="photo" type="file" accept="image/*">
+<div class="actions"><button class="btn" id="publishBtn">వార్త ప్రచురించండి</button><button class="btn secondary" id="clearBtn">కొత్త వార్త</button><button class="btn secondary" id="logoutBtn">లాగ్ అవుట్</button></div>
+<div id="adminStatus" class="status"></div>
+<div id="manageList"></div>
+</section>
+</main>
+<footer>© RISHI NEWS | నాగర్‌కర్నూల్ & రంగారెడ్డి జిల్లాల వార్తలు</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* మీ Supabase Publishable Key ను కింద ఉన్న ఖాళీ చోట మాత్రమే పెట్టండి. */
+const SUPABASE_URL = "https://kbheoooucecxmsacomtf.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_vTmUSiibO7_s8yoPTJaLHw_irCeTDan";
+const configured = !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_YOUR");
+const db = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY) : null;
+let currentFilter="all", editingId=null, currentNews=[];
+
+const $=id=>document.getElementById(id);
+function say(id,msg){$(id).textContent=msg}
+function getParts(category=""){const p=String(category).split("|");return {district:p[0]||"నాగర్‌కర్నూల్",section:p[1]||"జిల్లా వార్తలు"}}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dateText(v){try{return new Date(v).toLocaleString("te-IN")}catch{return ""}}
+
+async function loadNews(){
+ const list=$("newsList");
+ if(!configured){list.innerHTML='<div class="panel empty">వెబ్‌సైట్ కనెక్షన్ సిద్ధంగా ఉంది. Publishable Key జోడించిన తర్వాత వార్తలు కనిపిస్తాయి.</div>';return}
+ list.innerHTML='<div class="panel empty">వార్తలు లోడ్ అవుతున్నాయి...</div>';
+ const {data,error}=await db.from("news").select("*").order("created_at",{ascending:false}).limit(100);
+ if(error){list.innerHTML='<div class="panel empty">వార్తలు లోడ్ కాలేదు: '+esc(error.message)+'</div>';return}
+ currentNews=data||[];
+ const filtered=currentNews.filter(n=>currentFilter==="all"||getParts(n.category).district===currentFilter);
+ if(!filtered.length){list.innerHTML='<div class="panel empty">ఈ జిల్లాలో ఇంకా వార్తలు ప్రచురించలేదు.</div>';return}
+ list.innerHTML=filtered.map(n=>{
+  const p=getParts(n.category);
+  return `<article class="article">${n.image?`<img src="${esc(n.image)}" alt="వార్త ఫోటో">`:""}
+  <div class="content"><div class="meta">${esc(p.district)} • ${esc(p.section)} • ${esc(dateText(n.created_at))}</div>
+  <h3>${esc(n.title)}</h3><p>${esc(n.summary||"")}</p>
+  ${n.body?`<details style="margin-top:10px"><summary>పూర్తి వార్త చదవండి</summary><p style="margin-top:8px">${esc(n.body)}</p></details>`:""}</div></article>`;
+ }).join("");
+}
+function setFilter(f){
+ currentFilter=f;
+ document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));
+ loadNews();
+}
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>setFilter(b.dataset.filter)));
+$("adminToggle").onclick=()=>{$("loginPanel").classList.toggle("hidden");$("adminPanel").classList.add("hidden")};
+$("closeLogin").onclick=()=>$("loginPanel").classList.add("hidden");
+$("loginBtn").onclick=async()=>{
+ if(!configured){say("loginStatus","ముందుగా Supabase Publishable Key జోడించాలి.");return}
+ say("loginStatus","లాగిన్ అవుతోంది...");
+ const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ if(error){say("loginStatus","లాగిన్ కాలేదు: "+error.message);return}
+ const user=data.user;
+ if(user.email!=="avuruchintalajagan1998@gmail.com"){await db.auth.signOut();say("loginStatus","ఈ Gmail కు అడ్మిన్ అనుమతి లేదు.");return}
+ $("loginPanel").classList.add("hidden");$("adminPanel").classList.remove("hidden");
+ say("adminStatus","అడ్మిన్ లాగిన్ విజయవంతం.");renderManage();
+};
+$("logoutBtn").onclick=async()=>{await db.auth.signOut();$("adminPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");say("loginStatus","లాగ్ అవుట్ అయ్యారు.")};
+function clearForm(){editingId=null;["title","summary","body"].forEach(x=>$(x).value="");$("photo").value="";$("publishBtn").textContent="వార్త ప్రచురించండి";say("adminStatus","")}
+$("clearBtn").onclick=clearForm;
+$("publishBtn").onclick=async()=>{
+ const {data:{user}}=await db.auth.getUser();
+ if(!user||user.email!=="avuruchintalajagan1998@gmail.com"){say("adminStatus","అడ్మిన్ లాగిన్ అవసరం.");return}
+ const title=$("title").value.trim(),summary=$("summary").value.trim(),body=$("body").value.trim();
+ if(!title||!summary||!body){say("adminStatus","శీర్షిక, చిన్న వివరణ, పూర్తి వార్త తప్పనిసరిగా ఇవ్వండి.");return}
+ say("adminStatus","సేవ్ అవుతోంది...");
+ let imageUrl=null;
+ const file=$("photo").files[0];
+ if(file){
+  const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=Date.now()+"_"+safe;
+  const {error:upErr}=await db.storage.from("news-images").upload(path,file,{upsert:false});
+  if(upErr){say("adminStatus","ఫోటో అప్‌లోడ్ కాలేదు: "+upErr.message);return}
+  imageUrl=db.storage.from("news-images").getPublicUrl(path).data.publicUrl;
+ }
+ const record={title,summary,body,category:$("district").value+"|"+$("section").value};
+ if(imageUrl)record.image=imageUrl;
+ let result;
+ if(editingId)result=await db.from("news").update(record).eq("id",editingId);
+ else result=await db.from("news").insert(record);
+ if(result.error){say("adminStatus","సేవ్ కాలేదు: "+result.error.message);return}
+ say("adminStatus","వార్త విజయవంతంగా ప్రచురించబడింది.");
+ clearForm();await loadNews();await renderManage();
+};
+async function renderManage(){
+ const {data,error}=await db.from("news").select("id,title,category,created_at").order("created_at",{ascending:false}).limit(50);
+ if(error){$("manageList").innerHTML="";return}
+ $("manageList").innerHTML="<h3>ప్రచురించిన వార్తలు – మార్చడం / తొలగించడం</h3>"+(data||[]).map(n=>`<div style="border-top:1px solid #ddd;padding:9px 0"><b>${esc(n.title)}</b><div class="meta">${esc(n.category)}</div><div class="actions"><button class="btn secondary" onclick="editNews(${Number(n.id)})">మార్చు</button><button class="btn danger" onclick="deleteNews(${Number(n.id)})">తొలగించు</button></div></div>`).join("");
+}
+window.editNews=async id=>{
+ const n=currentNews.find(x=>Number(x.id)===Number(id));
+ if(!n){const {data}=await db.from("news").select("*").eq("id",id).single();if(!data)return;fillEdit(data);return}
+ fillEdit(n);
+};
+function fillEdit(n){editingId=n.id;const p=getParts(n.category);$("district").value=p.district;$("section").value=p.section;$("title").value=n.title;$("summary").value=n.summary;$("body").value=n.body;$("photo").value="";$("publishBtn").textContent="మార్పులు సేవ్ చేయండి";say("adminStatus","వార్త మార్చండి. కొత్త ఫోటో ఎంచుకుంటే పాత ఫోటో స్థానంలో కొత్తది సేవ్ అవుతుంది.")}
+window.deleteNews=async id=>{if(!confirm("ఈ వార్తను తొలగించాలా?"))return;const {error}=await db.from("news").delete().eq("id",id);if(error){say("adminStatus","తొలగించలేకపోయాం: "+error.message);return}say("adminStatus","వార్త తొలగించబడింది.");await loadNews();await renderManage()};
+loadNews();
+</script>
+</body>
+</html>
